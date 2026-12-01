@@ -1,10 +1,12 @@
-# API de Chamados — Semana 01
+# API de Chamados — Semana 02
 
 **Estudante:** Onofre Simiao de Araujo
 
 ## Objetivo
 
-O objetivo desta atividade é criar o inicio de uma API de chamados usando Python e Flask. Por enquanto, ela terá apenas uma rota para verificar se está funcionando corretamente.
+Nesta atividade, dei continuidade à API de chamados da semana anterior. Agora ela permite cadastrar chamados, visualizar todos os chamados cadastrados e consultar um chamado pelo seu número de identificação.
+
+Os chamados ficam guardados na memória enquanto a aplicação estiver funcionando. Se o servidor for reiniciado, os dados serão apagados.
 
 ## Como instalar
 
@@ -35,3 +37,27 @@ Se estiver tudo certo, aparecerá a seguinte mensagem:
   "mensagem": "API de chamados em funcionamento"
 }
 ```
+
+## Cadastro de chamados
+
+Para cadastrar um chamado, envie uma requisição `POST` para:
+
+http://localhost:5000/chamados
+
+Exemplo de dados para cadastro:
+
+```json
+{
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media"
+}
+```
+
+Após o cadastro, a API retorna os dados do chamado, incluindo seu número de identificação e o status inicial `aberto`.
+
+## Consultar chamados
+
+- `GET /chamados` — mostra todos os chamados cadastrados.
+- `GET /chamados/1` — consulta o chamado pelo número de identificação. Neste exemplo, o número é 1.
