@@ -1,11 +1,12 @@
 [project]
 name = "api-chamados"
-version = "0.1.0"
-description = "API de chamados - atividade semana 01"
+version = "0.3.0"
+description = "API de chamados - atividade semana 03"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "flask>=3.1.0",
+    "flasgger>=0.9.7.1",
 ]
 
 [tool.uv]

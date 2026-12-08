@@ -1,50 +1,48 @@
-# API de Chamados — Semana 02
+# API de Chamados — Semana 03
 
 **Estudante:** Onofre Simiao de Araujo
 
 ## Objetivo
 
-Nesta atividade, dei continuidade à API de chamados da semana anterior. Agora ela permite cadastrar chamados, visualizar todos os chamados cadastrados e consultar um chamado pelo seu número de identificação.
+Nesta atividade, continuei a API de chamados das semanas anteriores. Agora é possível cadastrar, listar, consultar, atualizar e excluir chamados. Também adicionei a documentação das operações usando Flasgger.
 
 Os chamados ficam guardados na memória enquanto a aplicação estiver funcionando. Se o servidor for reiniciado, os dados serão apagados.
 
 ## Como instalar
 
-Para instalar as dependências do projeto:
+No terminal, dentro da pasta do projeto, execute:
 
 ```bash
+uv lock
 uv sync --locked
 ```
 
-## Como executar
+O comando `uv lock` atualiza o arquivo `uv.lock` com as dependências desta versão do projeto. Depois, `uv sync --locked` instala as dependências usando esse arquivo.
 
-No terminal do Codespaces:
+## Como executar
 
 ```bash
 uv run flask --app app run --host=0.0.0.0 --port=5000
 ```
 
-## Como acessar
+## Endereços
 
-Depois de iniciar a aplicação, use:
+- API: http://localhost:5000/
+- Documentação Swagger: http://localhost:5000/apidocs/
+- Especificação JSON: http://localhost:5000/apispec_1.json
 
-http://localhost:5000/
+## Operações disponíveis
 
-Se estiver tudo certo, aparecerá a seguinte mensagem:
+- `GET /` — verifica se a API está funcionando.
+- `POST /chamados` — cadastra um chamado. O status inicial é `aberto`.
+- `GET /chamados` — mostra todos os chamados.
+- `GET /chamados/{id}` — consulta um chamado pelo ID.
+- `PUT /chamados/{id}` — atualiza título, descrição, solicitante, status e prioridade.
+- `DELETE /chamados/{id}` — exclui um chamado.
 
-```json
-{
-  "mensagem": "API de chamados em funcionamento"
-}
-```
+## Exemplo para cadastrar
 
-## Cadastro de chamados
-
-Para cadastrar um chamado, envie uma requisição `POST` para:
-
-http://localhost:5000/chamados
-
-Exemplo de dados para cadastro:
+Envie uma requisição `POST` para `http://localhost:5000/chamados` com este JSON:
 
 ```json
 {
@@ -55,9 +53,6 @@ Exemplo de dados para cadastro:
 }
 ```
 
-Após o cadastro, a API retorna os dados do chamado, incluindo seu número de identificação e o status inicial `aberto`.
+## Testes
 
-## Consultar chamados
-
-- `GET /chamados` — mostra todos os chamados cadastrados.
-- `GET /chamados/1` — consulta o chamado pelo número de identificação. Neste exemplo, o número é 1.
+Os testes manuais foram realizados pela Swagger UI. Os resultados observados estão registrados em `TESTES.md`.
