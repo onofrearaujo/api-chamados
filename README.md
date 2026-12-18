@@ -1,58 +1,58 @@
-# API de Chamados — Semana 03
+# API de Chamados — Semana 04
 
 **Estudante:** Onofre Simiao de Araujo
 
-## Objetivo
+API Flask para cadastro, listagem, consulta, atualização e exclusão de chamados com persistência em SQLite.
 
-Nesta atividade, continuei a API de chamados das semanas anteriores. Agora é possível cadastrar, listar, consultar, atualizar e excluir chamados. Também adicionei a documentação das operações usando Flasgger.
+## Requisitos e instalação
 
-Os chamados ficam guardados na memória enquanto a aplicação estiver funcionando. Se o servidor for reiniciado, os dados serão apagados.
-
-## Como instalar
-
-No terminal, dentro da pasta do projeto, execute:
+Python 3.10 ou superior e uv instalados. Na pasta do projeto, execute:
 
 ```bash
-uv lock
 uv sync --locked
 ```
 
-O comando `uv lock` atualiza o arquivo `uv.lock` com as dependências desta versão do projeto. Depois, `uv sync --locked` instala as dependências usando esse arquivo.
+## Inicializar o banco
 
-## Como executar
+```bash
+uv run flask --app app init-db
+```
+
+O comando cria `instance/chamados.sqlite` caso necessário e não apaga registros existentes.
+
+## Executar
 
 ```bash
 uv run flask --app app run --host=0.0.0.0 --port=5000
 ```
 
-## Endereços
+API: http://localhost:5000/ — Swagger: http://localhost:5000/apidocs/ — Especificação: http://localhost:5000/apispec_1.json
 
-- API: http://localhost:5000/
-- Documentação Swagger: http://localhost:5000/apidocs/
-- Especificação JSON: http://localhost:5000/apispec_1.json
+## Rotas
 
-## Operações disponíveis
+| Método | Rota | Resposta |
+|---|---|---|
+| GET | / | 200 |
+| POST | /chamados | 201 ou 400 |
+| GET | /chamados | 200 |
+| GET | /chamados/{id} | 200 ou 404 |
+| PUT | /chamados/{id} | 200, 400 ou 404 |
+| DELETE | /chamados/{id} | 204 ou 404 |
 
-- `GET /` — verifica se a API está funcionando.
-- `POST /chamados` — cadastra um chamado. O status inicial é `aberto`.
-- `GET /chamados` — mostra todos os chamados.
-- `GET /chamados/{id}` — consulta um chamado pelo ID.
-- `PUT /chamados/{id}` — atualiza título, descrição, solicitante, status e prioridade.
-- `DELETE /chamados/{id}` — exclui um chamado.
-
-## Exemplo para cadastrar
-
-Envie uma requisição `POST` para `http://localhost:5000/chamados` com este JSON:
+### Cadastro (POST)
 
 ```json
-{
-  "titulo": "Impressora sem conexão",
-  "descricao": "A impressora do laboratório não aparece na rede.",
-  "solicitante": "Ana",
-  "prioridade": "media"
-}
+{"titulo":"Impressora sem conexão","descricao":"Falha na rede","solicitante":"Ana","prioridade":"media"}
 ```
 
-## Testes
+O ID é gerado pelo SQLite e o status inicial é aberto.
 
-Os testes manuais foram realizados pela Swagger UI. Os resultados observados estão registrados em `TESTES.md`.
+### Atualização (PUT)
+
+Use o ID retornado no cadastro.
+
+```json
+{"titulo":"Impressora em reparo","descricao":"Cabo substituído","solicitante":"Ana","prioridade":"alta","status":"em_andamento"}
+```
+
+O ID original é preservado. Os campos obrigatórios devem ser textos não vazios. Consulte TESTES.md para o roteiro de verificação.
